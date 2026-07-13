@@ -1039,6 +1039,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </div>
 </div>
 
+</div>
 <!-- MOBILITY EXERCISE MODAL -->
 <div id="mobExModal" style="display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.6);align-items:flex-end;">
   <div style="background:white;border-radius:20px 20px 0 0;padding:24px 20px;width:100%;max-height:85vh;overflow-y:auto;">
@@ -1801,25 +1802,9 @@ function renderDayCards(weekKey){
       const badgeLabel=BADGE_LABELS[day.badge]||day.focus;
       const pasteBtn=pasteMode?`<button class="strip-btn" style="color:#1e7a3a;font-size:.75rem;font-weight:800" onclick="event.stopPropagation();pasteExercisesToDay('${day.id}')">📋 Paste</button>`:copiedWorkout?`<button class="strip-btn" style="color:#1e7a3a;font-size:.7rem;font-weight:800" onclick="event.stopPropagation();pasteWorkout('${day.id}')">📋</button>`:'';
       const mobDone=getMobDone()[day.scheduledDate]||false;
-      const bodyEntries=ls.get('wl_body_entries')||[];
-      const todayBodyEntry=bodyEntries.find(e=>e.date===day.scheduledDate)||{};
-      const bodyRowHTML=`<div class="mob-check-row" style="gap:6px;flex-wrap:wrap;padding:8px 14px" onclick="event.stopPropagation()">
-        <div style="font-size:.65rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;width:100%;margin-bottom:4px">📊 Body Stats (optional)</div>
-        <div style="display:flex;align-items:center;gap:6px;flex:1">
-          <input type="number" inputmode="decimal" placeholder="Weight" value="${todayBodyEntry.Weight||''}"
-            style="width:80px;border:1.5px solid var(--border);border-radius:8px;padding:6px 8px;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;outline:none"
-            onchange="saveBodyStat('${day.scheduledDate}','Weight',this.value)" onclick="event.stopPropagation()">
-          <span style="font-size:.65rem;color:var(--muted);font-weight:700">lbs</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;flex:1">
-          <input type="number" inputmode="decimal" placeholder="Body Fat" value="${todayBodyEntry.Fat||''}"
-            style="width:80px;border:1.5px solid var(--border);border-radius:8px;padding:6px 8px;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;outline:none"
-            onchange="saveBodyStat('${day.scheduledDate}','Fat',this.value)" onclick="event.stopPropagation()">
-          <span style="font-size:.65rem;color:var(--muted);font-weight:700">%</span>
-        </div>
-      </div>`;
+
       const mobCheckHTML=`<div class="mob-check-row" onclick="event.stopPropagation()"><div class="mob-check-box${mobDone?' checked':''}" onclick="toggleMobDone('${day.scheduledDate}',event)"></div><div class="mob-check-label">🧘 Mobility done</div>${mobDone?`<div class="mob-check-done">✓</div>`:''}</div>`;
-      card.innerHTML=`<div class="day-card-inner"><div class="day-card-main" onclick="openWorkout(getPlan().find(x=>x.id==='${day.id}'))"><div class="day-card-header"><div class="day-left"><div class="day-num">${d.getDate()}</div><div><div class="day-name">${day.focus}</div><div class="day-focus">${day.subtitle}</div><div class="day-date-label">${dateStr}</div></div></div><span class="day-badge badge-${day.badge}">${badgeLabel}</span></div>${isDone?`<div class="day-completed-badge">✅ Completed</div>`:`<div class="day-progress-bar"><div class="day-progress-fill" style="width:${pct}%"></div></div><div class="day-stats"><div class="day-stat"><strong>${day.exercises.length}</strong>exercises</div><div class="day-stat"><strong>${doneSets}/${totalSets}</strong>sets done</div><div class="day-stat"><strong>${pct}%</strong>complete</div></div>`}${bodyRowHTML}${mobCheckHTML}</div><div class="day-edit-strip"><button class="strip-btn" style="font-size:.75rem" onclick="event.stopPropagation();copyWorkout('${day.id}')">📄</button>${pasteBtn}<button class="strip-btn" onclick="event.stopPropagation();openDayModal('${day.id}')">✏️</button><button class="strip-btn strip-del" onclick="event.stopPropagation();confirmDeleteDay('${day.id}')">🗑</button></div></div>`;
+      card.innerHTML=`<div class="day-card-inner"><div class="day-card-main" onclick="openWorkout(getPlan().find(x=>x.id==='${day.id}'))"><div class="day-card-header"><div class="day-left"><div class="day-num">${d.getDate()}</div><div><div class="day-name">${day.focus}</div><div class="day-focus">${day.subtitle}</div><div class="day-date-label">${dateStr}</div></div></div><span class="day-badge badge-${day.badge}">${badgeLabel}</span></div>${isDone?`<div class="day-completed-badge">✅ Completed</div>`:`<div class="day-progress-bar"><div class="day-progress-fill" style="width:${pct}%"></div></div><div class="day-stats"><div class="day-stat"><strong>${day.exercises.length}</strong>exercises</div><div class="day-stat"><strong>${doneSets}/${totalSets}</strong>sets done</div><div class="day-stat"><strong>${pct}%</strong>complete</div></div>`}${mobCheckHTML}</div><div class="day-edit-strip"><button class="strip-btn" style="font-size:.75rem" onclick="event.stopPropagation();copyWorkout('${day.id}')">📄</button>${pasteBtn}<button class="strip-btn" onclick="event.stopPropagation();openDayModal('${day.id}')">✏️</button><button class="strip-btn strip-del" onclick="event.stopPropagation();confirmDeleteDay('${day.id}')">🗑</button></div></div>`;
       weeksList.appendChild(card);
     });
   }
@@ -3058,13 +3043,6 @@ function renderMealTemplates(){
 // ══ MOBILITY TRACKING ══
 const MOB_KEY='wl_mob_done';
 
-function saveBodyStat(date,field,val){
-  const entries=ls.get('wl_body_entries')||[];
-  const idx=entries.findIndex(e=>e.date===date);
-  if(idx>=0){entries[idx][field]=val;}
-  else{const entry={date,timestamp:Date.now()};entry[field]=val;entries.push(entry);entries.sort((a,b)=>a.date.localeCompare(b.date));}
-  ls.set('wl_body_entries',entries);
-}
 
 function getMobDone(){return ls.get(MOB_KEY)||{};}
 function setMobDone(date,val){const d=getMobDone();d[date]=val;ls.set(MOB_KEY,d);}
@@ -3075,200 +3053,6 @@ function toggleMobDone(date,e){
   renderDayCards();
 }
 
-
-// ══ BODY % TAB ══
-const BODY_KEY='wl_body_entries';
-const BODY_FIELDS=[
-  {id:'Weight',unit:'lbs',section:'main'},
-  {id:'Fat',unit:'%',section:'main'},
-];
-let bodyChartMetric='Weight';
-let bodySubCurrent='log';
-
-function getBodyEntries(){return ls.get(BODY_KEY)||[];}
-function saveBodyEntries(e){ls.set(BODY_KEY,e);}
-
-function switchBodySub(sub){
-  bodySubCurrent=sub;
-  ['log','progress','history'].forEach(s=>{
-    document.getElementById('bodyPanel'+s.charAt(0).toUpperCase()+s.slice(1)).style.display=s===sub?'block':'none';
-    document.getElementById('bodySub'+s.charAt(0).toUpperCase()+s.slice(1)).classList.toggle('active',s===sub);
-  });
-  if(sub==='log')renderBodyLogForm();
-  if(sub==='progress')renderBodyChart();
-  if(sub==='history')renderBodyHistory();
-}
-
-function renderBodyView(){
-  switchBodySub(bodySubCurrent);
-}
-
-function renderBodyLogForm(){
-  const entries=getBodyEntries();
-  const last=entries.length?entries[entries.length-1]:null;
-  // Hero date
-  const el=document.getElementById('bodyHeroDate');
-  if(el)el.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
-  // Hero stats from last entry
-  if(last){
-    const setHero=(id,changeId,key,unit,better)=>{
-      const el=document.getElementById(id);
-      const cel=document.getElementById(changeId);
-      if(!el)return;
-      const val=last[key];
-      el.textContent=val||'—';
-      if(entries.length>=2&&cel){
-        const prev=entries[entries.length-2][key];
-        if(val&&prev){
-          const diff=(parseFloat(val)-parseFloat(prev)).toFixed(1);
-          const up=diff>0;
-          const good=(better==='up'&&up)||(better==='down'&&!up&&diff!=0);
-          cel.textContent=(up?'+':'')+diff+unit;
-          cel.style.color=diff==0?'rgba(255,255,255,.3)':good?'#4ade80':'#f87171';
-        }
-      }
-    };
-    setHero('bhWeight','bhWeightChange','Weight','lbs','down');
-    setHero('bhFat','bhFatChange','Fat','%','down');
-  }
-  // Prev values under each input
-  BODY_FIELDS.forEach(f=>{
-    const inp=document.getElementById('bi'+f.id);
-    const prev=document.getElementById('prev'+f.id);
-    if(inp)inp.value='';
-    if(prev&&last&&last[f.id]){
-      prev.textContent='Last: '+last[f.id]+' '+f.unit;
-    } else if(prev){
-      prev.textContent='';
-    }
-  });
-}
-
-function saveBodyEntry(){
-  const entry={date:todayKey(),timestamp:Date.now()};
-  let hasData=false;
-  BODY_FIELDS.forEach(f=>{
-    const val=document.getElementById('bi'+f.id)?.value?.trim();
-    if(val){entry[f.id]=val;hasData=true;}
-  });
-  if(!hasData){showToast('Enter at least one measurement');return;}
-  const entries=getBodyEntries();
-  // Replace if same date exists
-  const existing=entries.findIndex(e=>e.date===entry.date);
-  if(existing>=0)entries[existing]=entry;
-  else entries.push(entry);
-  entries.sort((a,b)=>a.date.localeCompare(b.date));
-  saveBodyEntries(entries);
-  showToast('Body entry saved ✓');
-  renderBodyLogForm();
-  renderBodyChart();
-  renderBodyHistory();
-}
-
-function deleteBodyEntry(date){
-  const entries=getBodyEntries().filter(e=>e.date!==date);
-  saveBodyEntries(entries);
-  renderBodyHistory();
-  renderBodyChart();
-  showToast('Entry deleted');
-}
-
-function renderBodyHistory(){
-  const container=document.getElementById('bodyHistoryList');
-  if(!container)return;
-  const entries=getBodyEntries().slice().reverse();
-  if(!entries.length){
-    container.innerHTML=`<div style="text-align:center;padding:40px;color:var(--muted);font-size:.82rem;font-weight:600">No entries yet. Log your first measurement.</div>`;
-    return;
-  }
-  container.innerHTML=entries.map(e=>{
-    const d=new Date(e.date+'T12:00:00');
-    const dateStr=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-    const vals=[
-      e.Weight?`<div class="body-history-val"><div class="body-history-num">${e.Weight}</div><div class="body-history-unit">lbs</div></div>`:'',
-      e.Fat?`<div class="body-history-val"><div class="body-history-num">${e.Fat}</div><div class="body-history-unit">fat %</div></div>`:'',
-    ].filter(Boolean).join('');
-    return`<div class="body-history-item">
-      <div><div class="body-history-date">${dateStr}</div></div>
-      <div class="body-history-vals">${vals}<button class="body-del-btn" onclick="deleteBodyEntry('${e.date}')">✕</button></div>
-    </div>`;
-  }).join('');
-}
-
-// Chart tabs
-const CHART_METRICS=[
-  {id:'Weight',label:'Weight',unit:'lbs',color:'#f0c040'},
-  {id:'Fat',label:'Body Fat %',unit:'%',color:'#f87171'},
-];
-
-function renderBodyChart(){
-  // Render chart tabs
-  const tabsEl=document.getElementById('bodyChartTabs');
-  if(tabsEl){
-    tabsEl.innerHTML=CHART_METRICS.map(m=>`<button class="body-chart-tab${m.id===bodyChartMetric?' active':''}" onclick="setBodyChartMetric('${m.id}')">${m.label}</button>`).join('');
-  }
-  const entries=getBodyEntries();
-  const metric=CHART_METRICS.find(m=>m.id===bodyChartMetric)||CHART_METRICS[0];
-  const canvas=document.getElementById('bodyChartCanvas');
-  const emptyEl=document.getElementById('bodyChartEmpty');
-  if(!canvas)return;
-  const data=entries.filter(e=>e[metric.id]).map(e=>({date:e.date,val:parseFloat(e[metric.id])}));
-  if(data.length<2){
-    canvas.style.display='none';
-    if(emptyEl)emptyEl.style.display='block';
-    return;
-  }
-  canvas.style.display='block';
-  if(emptyEl)emptyEl.style.display='none';
-  // Draw chart
-  const ctx=canvas.getContext('2d');
-  const W=canvas.parentElement.clientWidth-28;
-  canvas.width=W;canvas.height=200;
-  ctx.clearRect(0,0,W,200);
-  const vals=data.map(d=>d.val);
-  const minV=Math.min(...vals)*0.97;
-  const maxV=Math.max(...vals)*1.03;
-  const padL=40,padR=12,padT=16,padB=32;
-  const cW=W-padL-padR,cH=200-padT-padB;
-  const xStep=data.length>1?cW/(data.length-1):cW;
-  const yScale=v=>padT+cH-(((v-minV)/(maxV-minV||1))*cH);
-  // Grid lines
-  ctx.strokeStyle='#f0efed';ctx.lineWidth=1;
-  [0,.25,.5,.75,1].forEach(t=>{
-    const y=padT+cH*(1-t);
-    ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();
-    ctx.fillStyle='#aaa';ctx.font='10px sans-serif';ctx.textAlign='right';
-    ctx.fillText((minV+(maxV-minV)*t).toFixed(1),padL-4,y+3);
-  });
-  // Line
-  ctx.beginPath();ctx.strokeStyle=metric.color;ctx.lineWidth=2.5;ctx.lineJoin='round';
-  data.forEach((d,i)=>{const x=padL+i*xStep;const y=yScale(d.val);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
-  ctx.stroke();
-  // Fill under line
-  ctx.beginPath();
-  data.forEach((d,i)=>{const x=padL+i*xStep;const y=yScale(d.val);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
-  ctx.lineTo(padL+(data.length-1)*xStep,padT+cH);ctx.lineTo(padL,padT+cH);ctx.closePath();
-  ctx.fillStyle=metric.color+'22';ctx.fill();
-  // Dots + x-labels
-  data.forEach((d,i)=>{
-    const x=padL+i*xStep;const y=yScale(d.val);
-    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle=metric.color;ctx.fill();
-    ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke();
-    // value label
-    ctx.fillStyle='#333';ctx.font='bold 10px sans-serif';ctx.textAlign='center';
-    ctx.fillText(d.val,x,y-9);
-    // date label
-    const dt=new Date(d.date+'T12:00:00');
-    const lbl=(dt.getMonth()+1)+'/'+dt.getDate();
-    ctx.fillStyle='#aaa';ctx.font='9px sans-serif';
-    ctx.fillText(lbl,x,200-padB+14);
-  });
-}
-
-function setBodyChartMetric(id){
-  bodyChartMetric=id;
-  renderBodyChart();
-}
 
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
 </script>
