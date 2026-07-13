@@ -1074,7 +1074,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <button class="nav-btn active" id="navHome" onclick="switchView('home')"><div class="nav-pill"><span>🏠</span>Workouts</div></button>
   <button class="nav-btn" id="navMobility" onclick="switchView('mobility')"><div class="nav-pill"><span>🧘</span>Mobility</div></button>
   <button class="nav-btn" id="navDiet" onclick="switchView('diet')"><div class="nav-pill"><span>🥗</span>Diet</div></button>
-  <button class="nav-btn" id="navHealth" onclick="switchView('health')"><div class="nav-pill"><span>❤️</span>Health</div></button>  <button class="nav-btn" id="navCalendar" onclick="switchView('calendar')"><div class="nav-pill"><span>📅</span>Calendar</div></button>
+  <button class="nav-btn" id="navHealth" onclick="switchView('health')"><div class="nav-pill"><span>❤️</span>Health</div></button>
+  <button class="nav-btn" id="navCalendar" onclick="switchView('calendar')"><div class="nav-pill"><span>📅</span>Calendar</div></button>
 </nav>
 
 <script>
@@ -1290,10 +1291,10 @@ function switchView(view){
   if(nmap[view])document.getElementById(nmap[view]).classList.add('active');
   if(view==='workout')document.getElementById('mainTopbar').style.display='none';
   if(view==='home')renderHomeSub();
-  if(view==='mobility'){setTimeout(()=>{if(mobPage==='plan')renderMobExercises();},50);}
   if(view==='calendar')renderCalendar();
   if(view==='health')renderHealthView();
   if(view==='diet')renderDietView();
+  if(view==='mobility')setTimeout(renderMobExercises,50);
 }
 
 
@@ -1467,17 +1468,7 @@ function saveMobEx(){
   showToast(mobEditingIdx!==null?'Exercise updated ✓':'Exercise added ✓');
 }
 
-// Override mobSetWeek and mobSetSection to also render exercises
-const _origMobSetWeek=mobSetWeek;
-mobSetWeek=function(w){
-  _origMobSetWeek(w);
-  renderMobExercises();
-};
-const _origMobSetSection=mobSetSection;
-mobSetSection=function(s){
-  _origMobSetSection(s);
-  renderMobExercises();
-};
+// mobSetWeek and mobSetSection now call renderMobExercises inline — see those functions
 
 // ══ MOBILITY JS ══
 let mobWeek=0, mobSection='morning', mobPage='plan';
@@ -1485,8 +1476,11 @@ let mobWeek=0, mobSection='morning', mobPage='plan';
 function mobSetPage(page){
   mobPage=page;
   ['plan','stats','rules'].forEach(p=>{
-    document.getElementById('mobPage'+p.charAt(0).toUpperCase()+p.slice(1)+'Content').style.display=p===page?'block':'none';
-    document.getElementById('mobPage'+p.charAt(0).toUpperCase()+p.slice(1)).classList.toggle('active',p===page);
+    const cap=p.charAt(0).toUpperCase()+p.slice(1);
+    const el=document.getElementById('mobPage'+cap+'Content');
+    const btn=document.getElementById('mobPage'+cap);
+    if(el)el.style.display=p===page?'block':'none';
+    if(btn)btn.classList.toggle('active',p===page);
   });
   if(page==='plan')renderMobExercises();
 }
@@ -1494,29 +1488,24 @@ function mobSetPage(page){
 function mobSetWeek(w){
   mobWeek=w;
   [0,1,2].forEach(i=>{
-    document.getElementById('mobfocus-'+i).style.display=i===w?'block':'none';
+    const fc=document.getElementById('mobfocus-'+i);
+    if(fc)fc.style.display=i===w?'block':'none';
     const tab=document.getElementById('mwtab-'+i);
-    tab.className='mob-week-tab'+(i===w?' mwt-'+i:'');
+    if(tab)tab.className='mob-week-tab'+(i===w?' mwt-'+i:'');
   });
-  mobUpdateExLists();
+  renderMobExercises();
 }
 
 function mobSetSection(s){
   mobSection=s;
   ['morning','work','evening','therapy'].forEach(sec=>{
-    document.getElementById('mobsec-'+sec).style.display=sec===s?'block':'none';
     document.getElementById('mobstab-'+sec).classList.toggle('active',sec===s);
   });
-  mobUpdateExLists();
+  renderMobExercises();
 }
 
 function mobUpdateExLists(){
-  ['morning','work','evening','therapy'].forEach(sec=>{
-    [0,1,2].forEach(i=>{
-      const el=document.getElementById('mobex-'+sec+'-'+i);
-      if(el)el.style.display=i===mobWeek?'block':'none';
-    });
-  });
+  // Exercise lists are now dynamically rendered via renderMobExercises()
 }
 
 function mobToggleEx(header){
