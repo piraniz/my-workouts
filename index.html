@@ -342,6 +342,45 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .goals-save{flex:1;background:var(--accent);color:white;border:none;border-radius:10px;padding:14px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.08em;cursor:pointer;}
 .goals-cancel{background:var(--input-bg);color:var(--muted);border:none;border-radius:10px;padding:14px 18px;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;cursor:pointer;}
 .over-budget{color:var(--red)!important;}.on-track{color:var(--green)!important;}
+/* ══ BODY % TAB ══ */
+.body-hero{background:linear-gradient(135deg,#1a1a1a,#2d2d2d);padding:20px 16px 16px;color:white;}
+.body-hero-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-bottom:2px;}
+.body-hero-date{font-size:.72rem;color:rgba(255,255,255,.35);font-weight:600;margin-bottom:14px;}
+.body-stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:4px;}
+.body-hero-stat{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 10px;text-align:center;}
+.body-hero-stat-val{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;line-height:1;color:#f0c040;}
+.body-hero-stat-unit{font-size:.6rem;color:rgba(255,255,255,.4);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+.body-hero-stat-label{font-size:.65rem;color:rgba(255,255,255,.5);font-weight:600;margin-top:3px;}
+.body-hero-stat-change{font-size:.65rem;font-weight:800;margin-top:2px;}
+.body-section-card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);margin:12px 16px 0;overflow:hidden;}
+.body-section-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.06em;color:var(--accent);padding:12px 14px 8px;border-bottom:1px solid var(--border);}
+.body-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.body-input-cell{background:white;padding:12px 14px;}
+.body-input-label{font-size:.65rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.body-input-row-inner{display:flex;align-items:center;gap:6px;}
+.body-input-field{flex:1;border:2px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;outline:none;width:100%;}
+.body-input-field:focus{border-color:var(--accent);}
+.body-input-unit{font-size:.7rem;color:var(--muted);font-weight:700;flex-shrink:0;}
+.body-input-prev{font-size:.62rem;color:var(--muted);font-weight:600;margin-top:3px;}
+.body-save-btn{width:calc(100% - 32px);margin:12px 16px;background:var(--accent);color:white;border:none;border-radius:var(--radius);padding:15px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:800;cursor:pointer;letter-spacing:.04em;}
+/* History list */
+.body-history-item{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border);}
+.body-history-date{font-size:.8rem;font-weight:800;color:var(--text);}
+.body-history-sub{font-size:.65rem;color:var(--muted);font-weight:600;margin-top:2px;}
+.body-history-vals{display:flex;gap:10px;align-items:center;}
+.body-history-val{text-align:center;}
+.body-history-num{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--accent);line-height:1;}
+.body-history-unit{font-size:.55rem;color:var(--muted);font-weight:700;text-transform:uppercase;}
+.body-del-btn{background:none;border:none;color:#ddd;font-size:.85rem;cursor:pointer;padding:0 0 0 8px;}
+/* Chart */
+.body-chart-wrap{padding:12px 16px 0;}
+.body-chart-tabs{display:flex;gap:6px;margin-bottom:10px;}
+.body-chart-tab{padding:5px 12px;border-radius:20px;border:1.5px solid var(--border);background:transparent;font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:700;color:var(--muted);cursor:pointer;}
+.body-chart-tab.active{background:var(--accent);color:white;border-color:var(--accent);}
+.body-chart-canvas-wrap{background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;overflow:hidden;}
+/* subnav */
+#viewBody .subnav-wrap{position:sticky;top:0;z-index:40;background:white;}
+
 /* MOBILITY CHECKBOX ON DAY CARD */
 .mob-check-row{display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--border);background:#f9f9f7;}
 .mob-check-box{width:20px;height:20px;border-radius:6px;border:2px solid #2D6A4F;background:white;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;}
@@ -935,105 +974,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <button class="mob-section-tab" id="mobstab-therapy" onclick="mobSetSection('therapy')">🔥 Therapy</button>
     </div>
 
-    <!-- MORNING -->
-    <div id="mobsec-morning">
-      <div id="mobex-morning-0">
-        <div class="mob-section-label">Before getting up</div>
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Still lying down</div><div class="mob-ex-name">Knee-to-chest pulls</div></div><div class="mob-ex-right"><div class="mob-ex-sets">10 reps</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Pull both knees slowly toward your chest, 10 reps. Wakes the spine before you load it. Do this before your feet hit the floor.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Getting up</div><div class="mob-ex-name">Roll to right side first</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Push up with your arms rather than sitting straight up. Sitting up from flat = immediate spinal flexion and nerve tension first thing in the morning.</div></div>
-        </div>
-        <div class="mob-section-label" style="margin-top:12px">After 30 minutes</div>
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">First — most important</div><div class="mob-ex-name">McKenzie press-up</div></div><div class="mob-ex-right"><div class="mob-ex-sets">10 × 10s</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Lie face down, hands under shoulders, press upper body up while hips stay on floor. Hold 10 sec. Do 10 reps. Encourages pain centralization (moving from leg to back — that's good).</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Second</div><div class="mob-ex-name">Piriformis stretch</div></div><div class="mob-ex-right"><div class="mob-ex-sets">3 × 30s</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Lie on back, cross left ankle over right knee, pull both legs toward chest. Hold 30 sec. SAFE to hold — you're not directly tensioning the nerve with this one.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Third</div><div class="mob-ex-name">Glute bridges</div></div><div class="mob-ex-right"><div class="mob-ex-sets">15 reps</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Lie on back, knees bent, feet flat. Drive hips up, squeeze glutes at top, hold 2 sec. Weak glutes from desk sitting are part of why the nerve stays irritated.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Last</div><div class="mob-ex-name">Seated nerve glide</div></div><div class="mob-ex-right"><div class="mob-ex-sets">10–15 reps</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Sit upright. Straighten left leg, flex foot toward you, look up at ceiling. Hold 2 sec, release. That's 1 rep. NEVER hold like a stretch — always a pumping motion. Mild tension in the back of the thigh is normal. Sharp or lingering pain = back off.</div></div>
-        </div>
-      </div>
-      <div id="mobex-morning-1" style="display:none">
-        <div class="mob-section-label">Continue all Week 1–2 exercises, plus:</div>
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Add now</div><div class="mob-ex-name">Bird dogs</div></div><div class="mob-ex-right"><div class="mob-ex-sets">10 each side</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">On all fours, extend opposite arm and leg simultaneously. Hold 3 sec. Builds spinal stability without loading the nerve. Keep your hips level — don't let them rotate.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Add now</div><div class="mob-ex-name">Dead bug</div></div><div class="mob-ex-right"><div class="mob-ex-sets">8 each side</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Lie on back, arms pointing up, knees bent 90°. Slowly lower opposite arm and leg toward floor without letting your lower back arch. Core control without spinal flexion.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Switch nerve glide</div><div class="mob-ex-name">Slump nerve glide</div></div><div class="mob-ex-right"><div class="mob-ex-sets">10–15 reps</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Slouch your whole spine forward (bad posture intentionally). Straighten left leg and flex foot up. Look up — this releases it. Look back down. That's 1 rep. Better for mid-thigh symptoms than the standard version.</div></div>
-        </div>
-      </div>
-      <div id="mobex-morning-2" style="display:none">
-        <div class="mob-section-label">Continue all previous exercises, plus:</div>
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Add now</div><div class="mob-ex-name">Clamshells</div></div><div class="mob-ex-right"><div class="mob-ex-sets">15 each side</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Side-lying, feet together, knees slightly bent. Open top knee like a clamshell while keeping feet together. Hits glute medius which supports the pelvis and reduces nerve stress.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Add if pain-free</div><div class="mob-ex-name">Bodyweight squats</div></div><div class="mob-ex-right"><div class="mob-ex-sets">2 × 10</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Thighs-first, neutral spine — exactly like when you're playing basketball and it doesn't hurt. If any nerve symptoms return, stop immediately and go back to Week 3–4 exercises.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Add if pain-free</div><div class="mob-ex-name">Romanian deadlift (light)</div></div><div class="mob-ex-right"><div class="mob-ex-sets">2 × 10</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Hip hinge with neutral spine. Start with no weight or very light dumbbells. Push hips back, keep back flat, lower until you feel a stretch in the glutes — not the nerve. Stop if any leg symptoms return.</div></div>
-        </div>
-      </div>
+    <!-- DYNAMIC EXERCISE LIST -->
+    <div id="mobExContainer" style="padding:0 16px"></div>
+    <div style="padding:0 16px 12px">
+      <button onclick="mobAddExercise()" style="width:100%;border:2px dashed #A8D5BC;border-radius:12px;padding:12px;background:transparent;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;color:#2D6A4F;cursor:pointer;">+ Add Exercise</button>
     </div>
-
-    <!-- WORK -->
-    <div id="mobsec-work" style="display:none">
-      <div id="mobex-work-0">
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">All day</div><div class="mob-ex-name">Lumbar support</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Rolled towel or cushion behind your lower back. Sit with a slight forward pelvic tilt — not slouching back. Slouching compresses the nerve root the entire time you're seated.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Every 45 min</div><div class="mob-ex-name">Stand 2 minutes</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Set a phone timer. Just standing is enough — you don't need to walk. This is your single biggest daytime change. Prolonged sitting keeps the nerve inflamed regardless of what you do at night.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Every bend</div><div class="mob-ex-name">Hinge at hips, not spine</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Squat with your thighs to pick things up — the same way you move when playing basketball and it doesn't bother you. Spine stays neutral. Never round forward to grab something.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Midday</div><div class="mob-ex-name">10 min walk</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Keep walking — dynamic movement actively helps. Just maintain upright posture during the walk, no forward-leaning gait.</div></div>
-        </div>
-      </div>
-      <div id="mobex-work-1" style="display:none">
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Continue all above</div><div class="mob-ex-name">All Week 1–2 habits</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Keep the 45-min stand breaks and lumbar support. These become permanent habits, not temporary fixes.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">During stand breaks</div><div class="mob-ex-name">Wall sits (30 sec)</div></div><div class="mob-ex-right"><div class="mob-ex-sets">30 sec</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Back against wall, hips at 90°, neutral spine. Quick quad and glute activation during stand breaks. Builds strength without loading the nerve.</div></div>
-        </div>
-      </div>
-      <div id="mobex-work-2" style="display:none">
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Continue all above</div><div class="mob-ex-name">All previous habits</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">45-min stand breaks, lumbar support, hip-hinge bending — these are now permanent daily habits.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Lunch</div><div class="mob-ex-name">15–20 min walk</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Build toward 20 min daily walks. Research shows walking is one of the most effective cardio options for ongoing sciatica recovery. Upright posture, normal stride.</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- EVENING -->
-    <div id="mobsec-evening" style="display:none">
-      <div id="mobex-evening-0">
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Before bed</div><div class="mob-ex-name">Side-lying nerve glide</div></div><div class="mob-ex-right"><div class="mob-ex-sets">10 reps</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Lie on your right side, left leg on top. Slowly straighten left knee, flex foot toward you, hold 2 sec, bend back. Gentler than seated version — good for winding down.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Sleep — best position</div><div class="mob-ex-name">Right side + pillow between knees</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Keeps hips stacked, stops your left leg from dropping forward and rotating the pelvis. Put a pillow behind your back so you can't roll onto your left side during the night.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Sleep — second best</div><div class="mob-ex-name">On back, pillow under knees</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Slightly elevating the knees flattens your lower back against the mattress and takes pressure off the nerve roots.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Avoid</div><div class="mob-ex-name">Stomach / left side sleeping</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Stomach forces lumbar extension. Left side without a knee pillow lets your top leg rotate the pelvis and keeps the nerve under tension all night — working against recovery the whole time you're asleep.</div></div>
-        </div>
-      </div>
-      <div id="mobex-evening-1" style="display:none">
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Add now</div><div class="mob-ex-name">Cat-cow</div></div><div class="mob-ex-right"><div class="mob-ex-sets">10 slow reps</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">On all fours, alternate slowly arching and rounding your back. Focus on controlled movement, breathing through each rep. Gentle lumbar mobility before bed.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Continue</div><div class="mob-ex-name">Sleep position (right side)</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Keep the right-side sleep position with pillow between knees every night without exception.</div></div>
-        </div>
-      </div>
-      <div id="mobex-evening-2" style="display:none">
-        <div class="mob-ex-list">
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Add 2–3x per week</div><div class="mob-ex-name">Swimming or pool walking</div></div><div class="mob-ex-right"><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">Water removes spinal compression entirely. Buoyancy makes movement pain-free. Research shows swimming aids nerve regeneration and reduces inflammation. Best cardio addition at this stage.</div></div>
-          <div class="mob-ex-item"><div class="mob-ex-header" onclick="mobToggleEx(this)"><div class="mob-ex-left"><div class="mob-ex-time">Post-basketball</div><div class="mob-ex-name">Heat on lower back</div></div><div class="mob-ex-right"><div class="mob-ex-sets">15–20 min</div><div class="mob-ex-chevron">▼</div></div></div><div class="mob-ex-detail">After basketball, apply heat to lower back (not leg) for 15–20 min. Relaxes muscles and increases blood flow to recover faster. Avoid if actively flaring — use ice first for 48–72h then switch to heat.</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- THERAPY -->
-    <div id="mobsec-therapy" style="display:none">
-      <div id="mobex-therapy-0">
-        <div class="mob-therapy-card mob-ice-card"><div class="mob-therapy-label">🧊 Ice — first 48–72h of any flare</div><div class="mob-therapy-detail">On your lower back, not the leg. 20 min on, 40 min off. 2–3x per day. Reduces acute inflammation and numbs pain signals. Always wrap in a cloth — no direct skin contact.</div></div>
-        <div class="mob-therapy-card mob-heat-card"><div class="mob-therapy-label">🔥 Heat — after first 72h (chronic use)</div><div class="mob-therapy-detail">Heating pad on lower back 15–20 min before bed. Most research-backed therapy for chronic sciatica. Relaxes muscles and increases blood flow. Never use during an active flare (use ice first).</div></div>
-        <div class="mob-therapy-note">Rule: flare-up = ice first. Chronic daily pain = heat. Always apply to lower back where the nerve originates, not where you feel it in the leg.</div>
-      </div>
-      <div id="mobex-therapy-1" style="display:none">
-        <div class="mob-therapy-card mob-heat-card"><div class="mob-therapy-label">🔥 Heat — nightly habit</div><div class="mob-therapy-detail">15–20 min heating pad before bed, every night. By Week 3–4 this is the primary therapy. Strong research backing for chronic sciatica at this stage.</div></div>
-        <div class="mob-therapy-card mob-ice-card"><div class="mob-therapy-label">🧊 Ice — flare-ups only</div><div class="mob-therapy-detail">If you overdo it and it flares: ice immediately for 20 min, 2–3x that day. Back off exercises for 24 hours, then return to Week 1–2 exercises for a few days before progressing again.</div></div>
-      </div>
-      <div id="mobex-therapy-2" style="display:none">
-        <div class="mob-therapy-card mob-heat-card"><div class="mob-therapy-label">🔥 Heat — permanent nightly habit</div><div class="mob-therapy-detail">Every night before bed, 15–20 min on lower back. If you play basketball, add heat after games too.</div></div>
-        <div class="mob-therapy-card mob-ice-card"><div class="mob-therapy-label">🧊 Ice — post-basketball if sore</div><div class="mob-therapy-detail">If basketball causes soreness (muscular, not nerve pain), ice lower back for 15 min after. If it causes nerve symptoms down the leg, take a few days off and return to Week 3–4 protocol.</div></div>
-      </div>
-    </div>
-  </div>
 
   <!-- RESEARCH PAGE -->
   <div id="mobPageStatsContent" style="display:none;padding-top:12px">
@@ -1094,12 +1039,42 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </div>
 </div>
 
+<!-- MOBILITY EXERCISE MODAL -->
+<div id="mobExModal" style="display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.6);align-items:flex-end;">
+  <div style="background:white;border-radius:20px 20px 0 0;padding:24px 20px;width:100%;max-height:85vh;overflow-y:auto;">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.05em;margin-bottom:16px" id="mobExModalTitle">Add Exercise</div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <div style="font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">Exercise Name *</div>
+        <input id="mobExName" type="text" placeholder="e.g. McKenzie press-up" style="width:100%;border:2px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Nunito',sans-serif;font-size:.9rem;outline:none;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <div style="font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">Sets / Reps</div>
+          <input id="mobExSets" type="text" placeholder="e.g. 3 × 30s" style="width:100%;border:2px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Nunito',sans-serif;font-size:.9rem;outline:none;">
+        </div>
+        <div>
+          <div style="font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">Timing / Label</div>
+          <input id="mobExTime" type="text" placeholder="e.g. Before bed" style="width:100%;border:2px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Nunito',sans-serif;font-size:.9rem;outline:none;">
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">Instructions (optional)</div>
+        <textarea id="mobExDetail" placeholder="How to do it..." rows="3" style="width:100%;border:2px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Nunito',sans-serif;font-size:.85rem;outline:none;resize:none;"></textarea>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button onclick="closeMobExModal()" style="flex:1;padding:13px;border:2px solid var(--border);border-radius:12px;background:white;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;cursor:pointer;">Cancel</button>
+      <button onclick="saveMobEx()" style="flex:2;padding:13px;border:none;border-radius:12px;background:#2D6A4F;color:white;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;cursor:pointer;">Save Exercise</button>
+    </div>
+  </div>
+</div>
+
 <nav class="bottom-nav">
   <button class="nav-btn active" id="navHome" onclick="switchView('home')"><div class="nav-pill"><span>🏠</span>Workouts</div></button>
   <button class="nav-btn" id="navMobility" onclick="switchView('mobility')"><div class="nav-pill"><span>🧘</span>Mobility</div></button>
   <button class="nav-btn" id="navDiet" onclick="switchView('diet')"><div class="nav-pill"><span>🥗</span>Diet</div></button>
-  <button class="nav-btn" id="navHealth" onclick="switchView('health')"><div class="nav-pill"><span>❤️</span>Health</div></button>
-  <button class="nav-btn" id="navCalendar" onclick="switchView('calendar')"><div class="nav-pill"><span>📅</span>Calendar</div></button>
+  <button class="nav-btn" id="navHealth" onclick="switchView('health')"><div class="nav-pill"><span>❤️</span>Health</div></button>  <button class="nav-btn" id="navCalendar" onclick="switchView('calendar')"><div class="nav-pill"><span>📅</span>Calendar</div></button>
 </nav>
 
 <script>
@@ -1315,10 +1290,194 @@ function switchView(view){
   if(nmap[view])document.getElementById(nmap[view]).classList.add('active');
   if(view==='workout')document.getElementById('mainTopbar').style.display='none';
   if(view==='home')renderHomeSub();
+  if(view==='mobility'){setTimeout(()=>{if(mobPage==='plan')renderMobExercises();},50);}
   if(view==='calendar')renderCalendar();
   if(view==='health')renderHealthView();
   if(view==='diet')renderDietView();
 }
+
+
+// ══ MOBILITY EDITABLE EXERCISES ══
+const MOB_PLAN_KEY='wl_mob_plan';
+
+// Default exercises keyed by week-section
+const MOB_DEFAULT_PLAN={
+  'morning-0':[
+    {id:'m00',name:'Knee-to-chest pulls',sets:'10 reps',time:'Still lying down'},
+    {id:'m01',name:'Roll to right side first',sets:'',time:'Getting up'},
+    {id:'m02',name:'McKenzie press-up',sets:'10 × 10s',time:'First — most important'},
+    {id:'m03',name:'Piriformis stretch',sets:'3 × 30s',time:'Second'},
+    {id:'m04',name:'Glute bridges',sets:'15 reps',time:'Third'},
+    {id:'m05',name:'Seated nerve glide',sets:'10–15 reps',time:'Last'},
+  ],
+  'morning-1':[
+    {id:'m10',name:'All Week 1–2 exercises',sets:'',time:'Continue'},
+    {id:'m11',name:'Bird dogs',sets:'10 each side',time:'Add now'},
+    {id:'m12',name:'Dead bug',sets:'8 each side',time:'Add now'},
+    {id:'m13',name:'Slump nerve glide',sets:'10–15 reps',time:'Switch nerve glide'},
+  ],
+  'morning-2':[
+    {id:'m20',name:'All previous exercises',sets:'',time:'Continue'},
+    {id:'m21',name:'Clamshells',sets:'15 each side',time:'Add now'},
+    {id:'m22',name:'Bodyweight squats',sets:'2 × 10',time:'Add if pain-free'},
+    {id:'m23',name:'Romanian deadlift (light)',sets:'2 × 10',time:'Add if pain-free'},
+  ],
+  'work-0':[
+    {id:'w00',name:'Lumbar support',sets:'All day',time:'All day'},
+    {id:'w01',name:'Stand 2 minutes',sets:'Every 45 min',time:'Every 45 min'},
+    {id:'w02',name:'Hinge at hips, not spine',sets:'Every bend',time:'Every bend'},
+    {id:'w03',name:'10 min walk',sets:'',time:'Midday'},
+  ],
+  'work-1':[
+    {id:'w10',name:'All Week 1–2 habits',sets:'',time:'Continue all above'},
+    {id:'w11',name:'Wall sits',sets:'30 sec',time:'During stand breaks'},
+  ],
+  'work-2':[
+    {id:'w20',name:'All previous habits',sets:'',time:'Continue all above'},
+    {id:'w21',name:'15–20 min walk',sets:'',time:'Lunch'},
+  ],
+  'evening-0':[
+    {id:'e00',name:'Side-lying nerve glide',sets:'10 reps',time:'Before bed'},
+    {id:'e01',name:'Right side + pillow between knees',sets:'',time:'Sleep — best position'},
+    {id:'e02',name:'On back, pillow under knees',sets:'',time:'Sleep — second best'},
+    {id:'e03',name:'Avoid stomach / left side sleeping',sets:'',time:'Avoid'},
+  ],
+  'evening-1':[
+    {id:'e10',name:'Cat-cow',sets:'10 slow reps',time:'Add now'},
+    {id:'e11',name:'Sleep position (right side)',sets:'',time:'Continue'},
+  ],
+  'evening-2':[
+    {id:'e20',name:'Swimming or pool walking',sets:'2–3x per week',time:'Add now'},
+    {id:'e21',name:'Heat on lower back',sets:'15–20 min',time:'Post-basketball'},
+  ],
+  'therapy-0':[
+    {id:'t00',name:'🧊 Ice — first 48–72h of flare',sets:'20 min on/off',time:'Acute flare'},
+    {id:'t01',name:'🔥 Heat — after 72h (chronic)',sets:'15–20 min',time:'Before bed'},
+  ],
+  'therapy-1':[
+    {id:'t10',name:'🔥 Heat — nightly habit',sets:'15–20 min',time:'Before bed'},
+    {id:'t11',name:'🧊 Ice — flare-ups only',sets:'20 min',time:'If flare'},
+  ],
+  'therapy-2':[
+    {id:'t20',name:'🔥 Heat — permanent nightly',sets:'15–20 min',time:'Every night'},
+    {id:'t21',name:'🧊 Ice — post-basketball if sore',sets:'15 min',time:'Post-basketball'},
+  ],
+};
+
+function getMobPlan(){
+  return ls.get(MOB_PLAN_KEY)||JSON.parse(JSON.stringify(MOB_DEFAULT_PLAN));
+}
+function saveMobPlan(p){ls.set(MOB_PLAN_KEY,p);}
+
+function getMobKey(){return mobSection+'-'+mobWeek;}
+
+function renderMobExercises(){
+  const container=document.getElementById('mobExContainer');
+  if(!container)return;
+  const plan=getMobPlan();
+  const key=getMobKey();
+  const exercises=plan[key]||[];
+  if(!exercises.length){
+    container.innerHTML=`<div style="text-align:center;padding:30px;color:var(--muted);font-size:.82rem;font-weight:600">No exercises yet. Tap + Add Exercise below.</div>`;
+    return;
+  }
+  container.innerHTML=exercises.map((ex,i)=>`
+    <div class="mob-ex-item" style="margin-bottom:8px">
+      <div class="mob-ex-header">
+        <div class="mob-ex-left" onclick="mobToggleEx(this.closest('.mob-ex-item').querySelector('.mob-ex-header'))">
+          ${ex.time?`<div class="mob-ex-time">${ex.time}</div>`:''}
+          <div class="mob-ex-name">${ex.name}</div>
+        </div>
+        <div class="mob-ex-right">
+          ${ex.sets?`<div class="mob-ex-sets">${ex.sets}</div>`:''}
+          <button onclick="mobEditEx(${i})" style="background:none;border:none;font-size:.85rem;cursor:pointer;padding:2px 4px">✏️</button>
+          <button onclick="mobDeleteEx(${i})" style="background:none;border:none;font-size:.85rem;cursor:pointer;padding:2px 4px;color:#ddd">🗑</button>
+          <div class="mob-ex-chevron" onclick="mobToggleExIdx(this,${i})">▼</div>
+        </div>
+      </div>
+      ${ex.detail?`<div class="mob-ex-detail">${ex.detail}</div>`:''}
+    </div>`).join('');
+}
+
+function mobToggleExIdx(chevron,idx){
+  const item=chevron.closest('.mob-ex-item');
+  const detail=item.querySelector('.mob-ex-detail');
+  if(!detail)return;
+  const isOpen=detail.classList.contains('open');
+  detail.classList.toggle('open',!isOpen);
+  chevron.classList.toggle('open',!isOpen);
+}
+
+function mobAddExercise(){
+  openMobExModal(null);
+}
+
+function mobEditEx(idx){
+  openMobExModal(idx);
+}
+
+function mobDeleteEx(idx){
+  const plan=getMobPlan();
+  const key=getMobKey();
+  plan[key]=plan[key]||[];
+  plan[key].splice(idx,1);
+  saveMobPlan(plan);
+  renderMobExercises();
+  showToast('Exercise removed');
+}
+
+let mobEditingIdx=null;
+function openMobExModal(idx){
+  mobEditingIdx=idx;
+  const plan=getMobPlan();
+  const key=getMobKey();
+  const exercises=plan[key]||[];
+  const ex=idx!==null?exercises[idx]:null;
+  document.getElementById('mobExName').value=ex?ex.name:'';
+  document.getElementById('mobExSets').value=ex?ex.sets||'':'';
+  document.getElementById('mobExTime').value=ex?ex.time||'':'';
+  document.getElementById('mobExDetail').value=ex?ex.detail||'':'';
+  document.getElementById('mobExModalTitle').textContent=idx!==null?'Edit Exercise':'Add Exercise';
+  document.getElementById('mobExModal').style.display='flex';
+}
+
+function closeMobExModal(){
+  document.getElementById('mobExModal').style.display='none';
+  mobEditingIdx=null;
+}
+
+function saveMobEx(){
+  const name=document.getElementById('mobExName').value.trim();
+  if(!name){showToast('Enter an exercise name');return;}
+  const plan=getMobPlan();
+  const key=getMobKey();
+  if(!plan[key])plan[key]=[];
+  const ex={
+    id:'mob_'+Date.now(),
+    name,
+    sets:document.getElementById('mobExSets').value.trim(),
+    time:document.getElementById('mobExTime').value.trim(),
+    detail:document.getElementById('mobExDetail').value.trim(),
+  };
+  if(mobEditingIdx!==null){plan[key][mobEditingIdx]=ex;}
+  else{plan[key].push(ex);}
+  saveMobPlan(plan);
+  closeMobExModal();
+  renderMobExercises();
+  showToast(mobEditingIdx!==null?'Exercise updated ✓':'Exercise added ✓');
+}
+
+// Override mobSetWeek and mobSetSection to also render exercises
+const _origMobSetWeek=mobSetWeek;
+mobSetWeek=function(w){
+  _origMobSetWeek(w);
+  renderMobExercises();
+};
+const _origMobSetSection=mobSetSection;
+mobSetSection=function(s){
+  _origMobSetSection(s);
+  renderMobExercises();
+};
 
 // ══ MOBILITY JS ══
 let mobWeek=0, mobSection='morning', mobPage='plan';
@@ -1329,6 +1488,7 @@ function mobSetPage(page){
     document.getElementById('mobPage'+p.charAt(0).toUpperCase()+p.slice(1)+'Content').style.display=p===page?'block':'none';
     document.getElementById('mobPage'+p.charAt(0).toUpperCase()+p.slice(1)).classList.toggle('active',p===page);
   });
+  if(page==='plan')renderMobExercises();
 }
 
 function mobSetWeek(w){
@@ -1652,8 +1812,25 @@ function renderDayCards(weekKey){
       const badgeLabel=BADGE_LABELS[day.badge]||day.focus;
       const pasteBtn=pasteMode?`<button class="strip-btn" style="color:#1e7a3a;font-size:.75rem;font-weight:800" onclick="event.stopPropagation();pasteExercisesToDay('${day.id}')">📋 Paste</button>`:copiedWorkout?`<button class="strip-btn" style="color:#1e7a3a;font-size:.7rem;font-weight:800" onclick="event.stopPropagation();pasteWorkout('${day.id}')">📋</button>`:'';
       const mobDone=getMobDone()[day.scheduledDate]||false;
+      const bodyEntries=ls.get('wl_body_entries')||[];
+      const todayBodyEntry=bodyEntries.find(e=>e.date===day.scheduledDate)||{};
+      const bodyRowHTML=`<div class="mob-check-row" style="gap:6px;flex-wrap:wrap;padding:8px 14px" onclick="event.stopPropagation()">
+        <div style="font-size:.65rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;width:100%;margin-bottom:4px">📊 Body Stats (optional)</div>
+        <div style="display:flex;align-items:center;gap:6px;flex:1">
+          <input type="number" inputmode="decimal" placeholder="Weight" value="${todayBodyEntry.Weight||''}"
+            style="width:80px;border:1.5px solid var(--border);border-radius:8px;padding:6px 8px;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;outline:none"
+            onchange="saveBodyStat('${day.scheduledDate}','Weight',this.value)" onclick="event.stopPropagation()">
+          <span style="font-size:.65rem;color:var(--muted);font-weight:700">lbs</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex:1">
+          <input type="number" inputmode="decimal" placeholder="Body Fat" value="${todayBodyEntry.Fat||''}"
+            style="width:80px;border:1.5px solid var(--border);border-radius:8px;padding:6px 8px;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;outline:none"
+            onchange="saveBodyStat('${day.scheduledDate}','Fat',this.value)" onclick="event.stopPropagation()">
+          <span style="font-size:.65rem;color:var(--muted);font-weight:700">%</span>
+        </div>
+      </div>`;
       const mobCheckHTML=`<div class="mob-check-row" onclick="event.stopPropagation()"><div class="mob-check-box${mobDone?' checked':''}" onclick="toggleMobDone('${day.scheduledDate}',event)"></div><div class="mob-check-label">🧘 Mobility done</div>${mobDone?`<div class="mob-check-done">✓</div>`:''}</div>`;
-      card.innerHTML=`<div class="day-card-inner"><div class="day-card-main" onclick="openWorkout(getPlan().find(x=>x.id==='${day.id}'))"><div class="day-card-header"><div class="day-left"><div class="day-num">${d.getDate()}</div><div><div class="day-name">${day.focus}</div><div class="day-focus">${day.subtitle}</div><div class="day-date-label">${dateStr}</div></div></div><span class="day-badge badge-${day.badge}">${badgeLabel}</span></div>${isDone?`<div class="day-completed-badge">✅ Completed</div>`:`<div class="day-progress-bar"><div class="day-progress-fill" style="width:${pct}%"></div></div><div class="day-stats"><div class="day-stat"><strong>${day.exercises.length}</strong>exercises</div><div class="day-stat"><strong>${doneSets}/${totalSets}</strong>sets done</div><div class="day-stat"><strong>${pct}%</strong>complete</div></div>`}${mobCheckHTML}</div><div class="day-edit-strip"><button class="strip-btn" style="font-size:.75rem" onclick="event.stopPropagation();copyWorkout('${day.id}')">📄</button>${pasteBtn}<button class="strip-btn" onclick="event.stopPropagation();openDayModal('${day.id}')">✏️</button><button class="strip-btn strip-del" onclick="event.stopPropagation();confirmDeleteDay('${day.id}')">🗑</button></div></div>`;
+      card.innerHTML=`<div class="day-card-inner"><div class="day-card-main" onclick="openWorkout(getPlan().find(x=>x.id==='${day.id}'))"><div class="day-card-header"><div class="day-left"><div class="day-num">${d.getDate()}</div><div><div class="day-name">${day.focus}</div><div class="day-focus">${day.subtitle}</div><div class="day-date-label">${dateStr}</div></div></div><span class="day-badge badge-${day.badge}">${badgeLabel}</span></div>${isDone?`<div class="day-completed-badge">✅ Completed</div>`:`<div class="day-progress-bar"><div class="day-progress-fill" style="width:${pct}%"></div></div><div class="day-stats"><div class="day-stat"><strong>${day.exercises.length}</strong>exercises</div><div class="day-stat"><strong>${doneSets}/${totalSets}</strong>sets done</div><div class="day-stat"><strong>${pct}%</strong>complete</div></div>`}${bodyRowHTML}${mobCheckHTML}</div><div class="day-edit-strip"><button class="strip-btn" style="font-size:.75rem" onclick="event.stopPropagation();copyWorkout('${day.id}')">📄</button>${pasteBtn}<button class="strip-btn" onclick="event.stopPropagation();openDayModal('${day.id}')">✏️</button><button class="strip-btn strip-del" onclick="event.stopPropagation();confirmDeleteDay('${day.id}')">🗑</button></div></div>`;
       weeksList.appendChild(card);
     });
   }
@@ -1919,7 +2096,21 @@ function showCalDetail(isoDate,planDay,isDone,history){
     dietHTML+=`<div class="cal-data-row"><span>🔥</span><span>${dietEntry.cals} kcal <span class="cal-data-label">(${calPct}%)</span></span></div>`;
     dietHTML+=`<div class="cal-data-row" style="gap:12px;flex-wrap:wrap"><span style="color:#ef4444;font-weight:800">${dietEntry.protein}g <span style="color:var(--muted);font-weight:600;font-size:.7rem">pro</span></span><span style="color:#f59e0b;font-weight:800">${dietEntry.carbs}g <span style="color:var(--muted);font-weight:600;font-size:.7rem">carbs</span></span><span style="color:#3b82f6;font-weight:800">${dietEntry.fat}g <span style="color:var(--muted);font-weight:600;font-size:.7rem">fat</span></span></div>`;
   } else {dietHTML=`<div class="cal-empty-day" style="padding:10px 0">No nutrition logged</div>`;}
-  detail.innerHTML=`<div class="cal-detail"><div class="cal-detail-header"><div class="cal-detail-date">${dateLabel}</div><button class="cal-detail-close" onclick="selectedCalDate=null;document.getElementById('calDetail').innerHTML='';renderCalendar()">×</button></div><div class="cal-detail-body"><div class="cal-detail-section"><div class="cal-section-title">🏋️ Workout</div>${workoutHTML}</div><div class="cal-detail-section"><div class="cal-section-title">❤️ Health</div>${healthHTML}</div><div class="cal-detail-section"><div class="cal-section-title">🥗 Nutrition</div>${dietHTML}</div></div></div>`;
+  // Mobility check
+  const mobDoneEntries=ls.get('wl_mob_done')||{};
+  const mobDone=mobDoneEntries[isoDate];
+  const mobilityHTML=mobDone
+    ?`<div class="cal-data-row"><span>✅</span><span style="color:#2D6A4F;font-weight:700">Mobility completed</span></div>`
+    :`<div class="cal-empty-day" style="padding:10px 0">No mobility logged</div>`;
+  // Body % entry
+  const bodyEntries=ls.get('wl_body_entries')||[];
+  const bodyEntry=bodyEntries.find(e=>e.date===isoDate);
+  let bodyHTML='';
+  if(bodyEntry){
+    if(bodyEntry.Weight)bodyHTML+=`<div class="cal-data-row"><span>⚖️</span><span><strong>${bodyEntry.Weight}</strong> lbs</span></div>`;
+    if(bodyEntry.Fat)bodyHTML+=`<div class="cal-data-row"><span>📊</span><span><strong>${bodyEntry.Fat}%</strong> body fat</span></div>`;
+  } else {bodyHTML=`<div class="cal-empty-day" style="padding:10px 0">No body data logged</div>`;}
+  detail.innerHTML=`<div class="cal-detail"><div class="cal-detail-header"><div class="cal-detail-date">${dateLabel}</div><button class="cal-detail-close" onclick="selectedCalDate=null;document.getElementById('calDetail').innerHTML='';renderCalendar()">×</button></div><div class="cal-detail-body"><div class="cal-detail-section"><div class="cal-section-title">🏋️ Workout</div>${workoutHTML}</div><div class="cal-detail-section"><div class="cal-section-title">🧘 Mobility</div>${mobilityHTML}</div><div class="cal-detail-section"><div class="cal-section-title">❤️ Health</div>${healthHTML}</div><div class="cal-detail-section"><div class="cal-section-title">🥗 Nutrition</div>${dietHTML}</div><div class="cal-detail-section"><div class="cal-section-title">📊 Body %</div>${bodyHTML}</div></div></div>`;
 }
 function markDayDone(isoDate,unmark){
   const c=getCompleted();
@@ -2877,6 +3068,15 @@ function renderMealTemplates(){
 
 // ══ MOBILITY TRACKING ══
 const MOB_KEY='wl_mob_done';
+
+function saveBodyStat(date,field,val){
+  const entries=ls.get('wl_body_entries')||[];
+  const idx=entries.findIndex(e=>e.date===date);
+  if(idx>=0){entries[idx][field]=val;}
+  else{const entry={date,timestamp:Date.now()};entry[field]=val;entries.push(entry);entries.sort((a,b)=>a.date.localeCompare(b.date));}
+  ls.set('wl_body_entries',entries);
+}
+
 function getMobDone(){return ls.get(MOB_KEY)||{};}
 function setMobDone(date,val){const d=getMobDone();d[date]=val;ls.set(MOB_KEY,d);}
 function toggleMobDone(date,e){
@@ -2884,6 +3084,201 @@ function toggleMobDone(date,e){
   const cur=getMobDone()[date]||false;
   setMobDone(date,!cur);
   renderDayCards();
+}
+
+
+// ══ BODY % TAB ══
+const BODY_KEY='wl_body_entries';
+const BODY_FIELDS=[
+  {id:'Weight',unit:'lbs',section:'main'},
+  {id:'Fat',unit:'%',section:'main'},
+];
+let bodyChartMetric='Weight';
+let bodySubCurrent='log';
+
+function getBodyEntries(){return ls.get(BODY_KEY)||[];}
+function saveBodyEntries(e){ls.set(BODY_KEY,e);}
+
+function switchBodySub(sub){
+  bodySubCurrent=sub;
+  ['log','progress','history'].forEach(s=>{
+    document.getElementById('bodyPanel'+s.charAt(0).toUpperCase()+s.slice(1)).style.display=s===sub?'block':'none';
+    document.getElementById('bodySub'+s.charAt(0).toUpperCase()+s.slice(1)).classList.toggle('active',s===sub);
+  });
+  if(sub==='log')renderBodyLogForm();
+  if(sub==='progress')renderBodyChart();
+  if(sub==='history')renderBodyHistory();
+}
+
+function renderBodyView(){
+  switchBodySub(bodySubCurrent);
+}
+
+function renderBodyLogForm(){
+  const entries=getBodyEntries();
+  const last=entries.length?entries[entries.length-1]:null;
+  // Hero date
+  const el=document.getElementById('bodyHeroDate');
+  if(el)el.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+  // Hero stats from last entry
+  if(last){
+    const setHero=(id,changeId,key,unit,better)=>{
+      const el=document.getElementById(id);
+      const cel=document.getElementById(changeId);
+      if(!el)return;
+      const val=last[key];
+      el.textContent=val||'—';
+      if(entries.length>=2&&cel){
+        const prev=entries[entries.length-2][key];
+        if(val&&prev){
+          const diff=(parseFloat(val)-parseFloat(prev)).toFixed(1);
+          const up=diff>0;
+          const good=(better==='up'&&up)||(better==='down'&&!up&&diff!=0);
+          cel.textContent=(up?'+':'')+diff+unit;
+          cel.style.color=diff==0?'rgba(255,255,255,.3)':good?'#4ade80':'#f87171';
+        }
+      }
+    };
+    setHero('bhWeight','bhWeightChange','Weight','lbs','down');
+    setHero('bhFat','bhFatChange','Fat','%','down');
+  }
+  // Prev values under each input
+  BODY_FIELDS.forEach(f=>{
+    const inp=document.getElementById('bi'+f.id);
+    const prev=document.getElementById('prev'+f.id);
+    if(inp)inp.value='';
+    if(prev&&last&&last[f.id]){
+      prev.textContent='Last: '+last[f.id]+' '+f.unit;
+    } else if(prev){
+      prev.textContent='';
+    }
+  });
+}
+
+function saveBodyEntry(){
+  const entry={date:todayKey(),timestamp:Date.now()};
+  let hasData=false;
+  BODY_FIELDS.forEach(f=>{
+    const val=document.getElementById('bi'+f.id)?.value?.trim();
+    if(val){entry[f.id]=val;hasData=true;}
+  });
+  if(!hasData){showToast('Enter at least one measurement');return;}
+  const entries=getBodyEntries();
+  // Replace if same date exists
+  const existing=entries.findIndex(e=>e.date===entry.date);
+  if(existing>=0)entries[existing]=entry;
+  else entries.push(entry);
+  entries.sort((a,b)=>a.date.localeCompare(b.date));
+  saveBodyEntries(entries);
+  showToast('Body entry saved ✓');
+  renderBodyLogForm();
+  renderBodyChart();
+  renderBodyHistory();
+}
+
+function deleteBodyEntry(date){
+  const entries=getBodyEntries().filter(e=>e.date!==date);
+  saveBodyEntries(entries);
+  renderBodyHistory();
+  renderBodyChart();
+  showToast('Entry deleted');
+}
+
+function renderBodyHistory(){
+  const container=document.getElementById('bodyHistoryList');
+  if(!container)return;
+  const entries=getBodyEntries().slice().reverse();
+  if(!entries.length){
+    container.innerHTML=`<div style="text-align:center;padding:40px;color:var(--muted);font-size:.82rem;font-weight:600">No entries yet. Log your first measurement.</div>`;
+    return;
+  }
+  container.innerHTML=entries.map(e=>{
+    const d=new Date(e.date+'T12:00:00');
+    const dateStr=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    const vals=[
+      e.Weight?`<div class="body-history-val"><div class="body-history-num">${e.Weight}</div><div class="body-history-unit">lbs</div></div>`:'',
+      e.Fat?`<div class="body-history-val"><div class="body-history-num">${e.Fat}</div><div class="body-history-unit">fat %</div></div>`:'',
+    ].filter(Boolean).join('');
+    return`<div class="body-history-item">
+      <div><div class="body-history-date">${dateStr}</div></div>
+      <div class="body-history-vals">${vals}<button class="body-del-btn" onclick="deleteBodyEntry('${e.date}')">✕</button></div>
+    </div>`;
+  }).join('');
+}
+
+// Chart tabs
+const CHART_METRICS=[
+  {id:'Weight',label:'Weight',unit:'lbs',color:'#f0c040'},
+  {id:'Fat',label:'Body Fat %',unit:'%',color:'#f87171'},
+];
+
+function renderBodyChart(){
+  // Render chart tabs
+  const tabsEl=document.getElementById('bodyChartTabs');
+  if(tabsEl){
+    tabsEl.innerHTML=CHART_METRICS.map(m=>`<button class="body-chart-tab${m.id===bodyChartMetric?' active':''}" onclick="setBodyChartMetric('${m.id}')">${m.label}</button>`).join('');
+  }
+  const entries=getBodyEntries();
+  const metric=CHART_METRICS.find(m=>m.id===bodyChartMetric)||CHART_METRICS[0];
+  const canvas=document.getElementById('bodyChartCanvas');
+  const emptyEl=document.getElementById('bodyChartEmpty');
+  if(!canvas)return;
+  const data=entries.filter(e=>e[metric.id]).map(e=>({date:e.date,val:parseFloat(e[metric.id])}));
+  if(data.length<2){
+    canvas.style.display='none';
+    if(emptyEl)emptyEl.style.display='block';
+    return;
+  }
+  canvas.style.display='block';
+  if(emptyEl)emptyEl.style.display='none';
+  // Draw chart
+  const ctx=canvas.getContext('2d');
+  const W=canvas.parentElement.clientWidth-28;
+  canvas.width=W;canvas.height=200;
+  ctx.clearRect(0,0,W,200);
+  const vals=data.map(d=>d.val);
+  const minV=Math.min(...vals)*0.97;
+  const maxV=Math.max(...vals)*1.03;
+  const padL=40,padR=12,padT=16,padB=32;
+  const cW=W-padL-padR,cH=200-padT-padB;
+  const xStep=data.length>1?cW/(data.length-1):cW;
+  const yScale=v=>padT+cH-(((v-minV)/(maxV-minV||1))*cH);
+  // Grid lines
+  ctx.strokeStyle='#f0efed';ctx.lineWidth=1;
+  [0,.25,.5,.75,1].forEach(t=>{
+    const y=padT+cH*(1-t);
+    ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();
+    ctx.fillStyle='#aaa';ctx.font='10px sans-serif';ctx.textAlign='right';
+    ctx.fillText((minV+(maxV-minV)*t).toFixed(1),padL-4,y+3);
+  });
+  // Line
+  ctx.beginPath();ctx.strokeStyle=metric.color;ctx.lineWidth=2.5;ctx.lineJoin='round';
+  data.forEach((d,i)=>{const x=padL+i*xStep;const y=yScale(d.val);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.stroke();
+  // Fill under line
+  ctx.beginPath();
+  data.forEach((d,i)=>{const x=padL+i*xStep;const y=yScale(d.val);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.lineTo(padL+(data.length-1)*xStep,padT+cH);ctx.lineTo(padL,padT+cH);ctx.closePath();
+  ctx.fillStyle=metric.color+'22';ctx.fill();
+  // Dots + x-labels
+  data.forEach((d,i)=>{
+    const x=padL+i*xStep;const y=yScale(d.val);
+    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle=metric.color;ctx.fill();
+    ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke();
+    // value label
+    ctx.fillStyle='#333';ctx.font='bold 10px sans-serif';ctx.textAlign='center';
+    ctx.fillText(d.val,x,y-9);
+    // date label
+    const dt=new Date(d.date+'T12:00:00');
+    const lbl=(dt.getMonth()+1)+'/'+dt.getDate();
+    ctx.fillStyle='#aaa';ctx.font='9px sans-serif';
+    ctx.fillText(lbl,x,200-padB+14);
+  });
+}
+
+function setBodyChartMetric(id){
+  bodyChartMetric=id;
+  renderBodyChart();
 }
 
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
